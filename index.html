@@ -314,6 +314,197 @@
             transform: scale(1.05);
             text-shadow: 0 0 20px rgba(255, 107, 157, 0.8);
         }
+
+        /* Responsive styles for mobile */
+        @media screen and (max-width: 768px) {
+            body {
+                overflow-y: auto;
+            }
+
+            .card-container {
+                width: 90%;
+                max-width: 420px;
+                height: 90vh;
+                max-height: 750px;
+            }
+
+            .card-front, .card-back {
+                border-radius: 20px;
+            }
+
+            .card-front img {
+                border-radius: 20px;
+            }
+
+            .card-back {
+                padding: 25px 20px;
+            }
+
+            .date {
+                font-size: 22px;
+                letter-spacing: 4px;
+                margin-bottom: 8px;
+            }
+
+            .title {
+                font-size: 32px;
+                margin-bottom: 15px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .heart {
+                font-size: 60px;
+            }
+
+            .heart-container {
+                margin: 20px 0;
+            }
+
+            .message {
+                font-size: 16px;
+                line-height: 1.6;
+                margin: 15px 0;
+            }
+
+            .wishes {
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+
+            .sign-by {
+                font-size: 14px;
+            }
+
+            .signature {
+                font-size: 16px;
+            }
+
+            .corner-flower {
+                font-size: 40px;
+                opacity: 0.2;
+            }
+
+            .corner-flower.top-left,
+            .corner-flower.top-right {
+                top: 10px;
+            }
+
+            .corner-flower.bottom-left,
+            .corner-flower.bottom-right {
+                bottom: 10px;
+            }
+
+            .corner-flower.top-left,
+            .corner-flower.bottom-left {
+                left: 10px;
+            }
+
+            .corner-flower.top-right,
+            .corner-flower.bottom-right {
+                right: 10px;
+            }
+
+            .click-hint {
+                font-size: 12px;
+                padding: 8px 16px;
+                bottom: 15px;
+            }
+
+            .flower {
+                font-size: 20px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .card-container {
+                width: 92%;
+                height: 88vh;
+                max-height: 700px;
+            }
+
+            .card-back {
+                padding: 20px 15px;
+            }
+
+            .date {
+                font-size: 20px;
+                letter-spacing: 3px;
+            }
+
+            .title {
+                font-size: 28px;
+            }
+
+            .subtitle {
+                font-size: 13px;
+            }
+
+            .heart {
+                font-size: 50px;
+            }
+
+            .message {
+                font-size: 15px;
+                line-height: 1.5;
+            }
+
+            .corner-flower {
+                font-size: 35px;
+            }
+
+            .click-hint {
+                font-size: 11px;
+                padding: 6px 12px;
+            }
+        }
+
+        @media screen and (max-width: 360px) {
+            .card-container {
+                width: 94%;
+                height: 85vh;
+                max-height: 650px;
+            }
+
+            .card-back {
+                padding: 15px 12px;
+            }
+
+            .date {
+                font-size: 18px;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+            }
+
+            .heart {
+                font-size: 45px;
+            }
+
+            .message {
+                font-size: 14px;
+            }
+
+            .wishes,
+            .sign-by {
+                font-size: 13px;
+            }
+
+            .signature {
+                font-size: 14px;
+            }
+
+            .corner-flower {
+                font-size: 30px;
+            }
+        }
     </style>
 </head>
 <body>
