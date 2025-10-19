@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc mừng 20/10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-container {
+            position: relative;
+            width: 90%;
+            max-width: 560px;
+            height: 950px;
+            perspective: 1500px;
+            cursor: pointer;
+        }
+
+        .card-flip {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .card-container.flipped .card-flip {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .card-front {
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 30px;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            transform: rotateY(180deg);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #d63447;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: translateX(-50%) scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateX(-50%) scale(1.05);
+            }
+        }
+
+        .card-container.flipped .click-hint {
+            display: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 30px;
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(800px) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        .header {
+            text-align: center;
+            animation: fadeInDown 1s ease-out 0.3s both;
+        }
+
+        .date {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d63447;
+            margin-bottom: 10px;
+            letter-spacing: 8px;
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #d63447, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #8b4367;
+            font-style: italic;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content {
+            text-align: center;
+            animation: fadeIn 1s ease-out 0.8s both;
+            z-index: 1;
+        }
+
+        .heart-container {
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .heart {
+            font-size: 80px;
+            color: #ff6b9d;
+            animation: heartbeat 1.5s infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.5));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        .message {
+            font-size: 20px;
+            line-height: 1.8;
+            color: #5c3d5d;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            animation: fadeInUp 1s ease-out 1.2s both;
+        }
+
+        .wishes {
+            font-size: 16px;
+            color: #8b4367;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .sign-by {
+            font-size: 16px;
+            font-weight: 600;
+            color: #A3485A;
+        }
+
+        .signature {
+            font-size: 18px;
+            font-weight: bold;
+            color: #d63447;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .corner-flower {
+            position: absolute;
+            font-size: 60px;
+            opacity: 0.3;
+            animation: rotate 20s linear infinite;
+        }
+
+        .corner-flower.top-left {
+            top: 20px;
+            left: 20px;
+        }
+
+        .corner-flower.top-right {
+            top: 20px;
+            right: 20px;
+        }
+
+        .corner-flower.bottom-left {
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .corner-flower.bottom-right {
+            bottom: 20px;
+            right: 20px;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .interactive-text {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interactive-text:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px rgba(255, 107, 157, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container" onclick="this.classList.toggle('flipped')">
+        <div class="card-flip">
+            <!-- FRONT SIDE - Image -->
+            <div class="card-front">
+                <!-- Thay đổi đường dẫn hình ảnh của bạn vào thuộc tính src bên dưới -->
+                <img src="https://lh3.googleusercontent.com/pw/AP1GczPijm8rU8DLgnesxOZe71rSd2qunmV4p7Zl9qsmMS9eWDWvJWdCXCpUpg7xjSkWyGszFhpCRm1T7SKAWowYOPp85V6dJrZRtWlRgKM1M_NsP0bcCbpAgNO-8sVH_jo_OU5S8hTQwFw64jdxgrVllfS7nw=w768-h1344-s-no?authuser=0" alt="Women's Day">
+            </div>
+
+            <!-- BACK SIDE - Greeting Card -->
+            <div class="card-back">
+                <!-- Corner flowers -->
+                <div class="corner-flower top-left">🌸</div>
+                <div class="corner-flower top-right">🌺</div>
+                <div class="corner-flower bottom-left">🌷</div>
+                <div class="corner-flower bottom-right">🌹</div>
+
+                <!-- Header -->
+                <div class="header">
+                    <div class="date">20.10</div>
+                    <div class="title interactive-text">HAPPY</div>
+                    <div class="title interactive-text">WOMEN'S DAY</div>
+                    <div class="subtitle">Ngày Phụ Nữ Việt Nam</div>
+                </div>
+
+                <!-- Content -->
+                <div class="content">
+                    <div class="heart-container">
+                        <div class="heart">💖</div>
+                    </div>
+                    <div class="message">
+                        <p><strong>Gửi đến người phụ nữ tuyệt vời,</strong></p>
+                        <p style="margin-top: 15px;">
+                            Nhân ngày <strong>20/10</strong><br>
+                            Anh chúc em thật nhiều niềm vui, hạnh phúc và luôn rạng rỡ như bông hoa giữa cuộc sống xô bồ này nhé.🫶<br>
+                            <br>
+                            Cảm ơn em vì tới hiện tại vẫn còn ở lại đây với anh, giúp anh có thêm nhiều động lực để đi đến những điểm đích mà mình mong muốn.💪<br>
+                            <br>
+                            Và mong rằng cuộc sống của em luôn tràn đầy tiếng cười, thành công và hạnh phúc! ✨
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="footer">
+                    <div class="wishes">Chúc mừng 20/10 💐</div>
+                    <div class="sign-by">Triển aka T1st</div>
+                    <div class="signature">Yêu thương & Trân trọng ❤️</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Click hint -->
+        <div class="click-hint">👆 Click để mở thiệp</div>
+    </div>
+
+    <script>
+        // Create falling flowers
+        function createFlower() {
+            const flowers = ['🌸', '🌺', '🌷', '🌹', '💐', '🌼', '🏵️'];
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            flower.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+                flower.remove();
+            }, 7000);
+        }
+
+        // Create flowers periodically
+        setInterval(createFlower, 500);
+
+        // Create sparkles on the back card
+        function createSparkle() {
+            const cardBack = document.querySelector('.card-back');
+            if (cardBack && document.querySelector('.card-container').classList.contains('flipped')) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                cardBack.appendChild(sparkle);
+
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 2000);
+            }
+        }
+
+        // Create sparkles periodically
+        setInterval(createSparkle, 300);
+
+        // Interactive heart animation (only works when card is flipped)
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('heart')) {
+                e.stopPropagation();
+                const heart = e.target;
+                heart.style.animation = 'none';
+                setTimeout(() => {
+                    heart.style.animation = 'heartbeat 0.5s ease-in-out 3';
+                }, 10);
+            }
+        });
+
+        // Click on title for surprise (only works when card is flipped)
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('interactive-text')) {
+                e.stopPropagation();
+                createBurst(e.target);
+            }
+        });
+
+        function createBurst(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = '✨';
+                particle.style.position = 'fixed';
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
+                particle.style.fontSize = '24px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '1000';
+                document.body.appendChild(particle);
+
+                const angle = (i / 12) * Math.PI * 2;
+                const velocity = 100;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+
+                particle.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${tx}px, ${ty}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: 1000,
+                    easing: 'cubic-bezier(0, .9, .57, 1)'
+                }).onfinish = () => particle.remove();
+            }
+        }
+    </script>
+</body>
+</html>
